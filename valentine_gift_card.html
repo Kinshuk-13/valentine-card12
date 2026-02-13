@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: radial-gradient(circle at top,#ffd1dc,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Decorative Sparkles */
+.sparkle{
+    position:absolute;
+    color:white;
+    font-size:14px;
+    animation: twinkle 2s infinite alternate;
+    opacity:0.8;
+}
+
+@keyframes twinkle{
+    from{opacity:0.3; transform:scale(0.8);} 
+    to{opacity:1; transform:scale(1.2);} 
+}
+
+/* Corner Tulips */
+.corner-tulip{
+    position:absolute;
+    font-size:50px;
+    animation: gentleSway 3s ease-in-out infinite alternate;
+    opacity:0.95;
+    z-index:1;
+}
+
+.top-left{ top:15px; left:15px; }
+.top-right{ top:15px; right:15px; }
+.bottom-left{ bottom:15px; left:15px; }
+.bottom-right{ bottom:15px; right:15px; }
+
+@keyframes gentleSway{
+    from{ transform:rotate(-6deg); }
+    to{ transform:rotate(6deg); }
+}
+
+/* Decorative Card */
+.card{
+    background:linear-gradient(145deg,#ffffff,#fff0f5);
+    width:380px;
+    height:520px;
+    border-radius:25px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.25);
+    border:4px solid #ffb6c1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:35px;
+    position:relative;
+    z-index:2;
+}
+
+.card::before{
+    content:"🌸 🌷 🌹 🌷 🌸";
+    position:absolute;
+    top:10px;
+    font-size:18px;
+}
+
+.card::after{
+    content:"🌸 🌷 🌹 🌷 🌸";
+    position:absolute;
+    bottom:10px;
+    font-size:18px;
+}
+
+.card h1{
+    font-family:'Great Vibes', cursive;
+    font-size:42px;
+    color:#ff2e63;
+    margin-bottom:15px;
+    text-shadow:0 0 10px rgba(255,105,180,0.5);
+}
+
+.decor-line{
+    font-size:22px;
+    margin:10px 0 20px;
+}
+
+.card p{
+    font-size:16px;
+    color:#6b4c57;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    gap:25px;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff4b6e,#ff85a2);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+    box-shadow:0 5px 15px rgba(255,75,110,0.4);
+}
+
+button:hover{
+    transform:scale(1.12);
+}
+
+#noBtn{
+    background:linear-gradient(45deg,#999,#bbb);
+}
+
+.love-message{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+    color:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    transform:scale(0);
+    transition:0.6s ease-in-out;
+}
+
+.love-message h2{
+    font-family:'Great Vibes', cursive;
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.love-message.active{
+    transform:scale(1);
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    color:#ff1f4b;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0); opacity:1; }
+    100%{ transform:translateY(-800px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sparkles -->
+<div class="sparkle" style="top:10%; left:20%;">✨</div>
+<div class="sparkle" style="top:30%; right:25%;">✨</div>
+<div class="sparkle" style="bottom:20%; left:30%;">✨</div>
+<div class="sparkle" style="bottom:15%; right:20%;">✨</div>
+
+<!-- Corner Tulips -->
+<div class="corner-tulip top-left">🌷</div>
+<div class="corner-tulip top-right">🌷</div>
+<div class="corner-tulip bottom-left">🌷</div>
+<div class="corner-tulip bottom-right">🌷</div>
+
+<div class="card">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <div class="decor-line">❀ ─── ♥ ─── ❀</div>
+    <p id="mainText">You make my world brighter every single day.</p>
+
+    <div class="buttons">
+        <button onclick="sayYes()">Yes ❤️</button>
+        <button id="noBtn" onclick="handleNo()">No 💔</button>
+    </div>
+
+    <div class="love-message" id="loveCard">
+        <h2>I Love You Princess Saripalli 💕</h2>
+        <p>I will spend the rest of my life cherishing you, protecting you, and loving you endlessly.</p>
+        <p>Even if this love began as a beautiful dream, I want to make it feel real in every possible way, because the gentle curls in your hair have completely captured my heart.</p>
+    </div>
+</div>
+
+<script>
+let noClickCount = 0;
+let floatInterval;
+
+function sayYes(){
+    document.getElementById("loveCard").classList.add("active");
+    createHearts();
+}
+
+function handleNo(){
+    const noBtn = document.getElementById("noBtn");
+    const mainText = document.getElementById("mainText");
+
+    noClickCount++;
+
+    if(noClickCount <= 3){
+        moveRandom(noBtn);
+    }
+
+    if(noClickCount === 3){
+        mainText.innerText = "Please think about it once again. My heart truly belongs to you.";
+
+        floatInterval = setInterval(() => {
+            moveRandom(noBtn);
+        }, 600);
+    }
+}
+
+function moveRandom(element){
+    const x = Math.random() * 240 - 120;
+    const y = Math.random() * 240 - 120;
+    element.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function createHearts(){
+    for(let i=0;i<35;i++){
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top="100vh";
+        heart.style.fontSize=(Math.random()*25+15)+"px";
+        heart.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },6000);
+    }
+}
+</script>
+
+</body>
+</html>
